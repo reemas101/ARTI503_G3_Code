@@ -27,15 +27,15 @@ Download the [D-Fire dataset](https://github.com/gaia-solutions-on-demand/DFireD
 .\.venv\Scripts\python.exe main.py inspect-data
 ```
 
-For **each CPU architecture**, use the same audited dataset, pipeline settings, subset seed, input sizes, process counts, repetitions, and cache policy:
+For **each device**, use the same audited dataset, pipeline settings, subset seed, matched input sizes, process counts, repetitions, and warm-up policy:
 
 ```powershell
-.\.venv\Scripts\python.exe main.py benchmark --mode both --sizes 100 1000 5000 10000 20000 --workers 1 2 4 8 --repeats 5 --seed 503 --chunksize 8 --warm-cache
+.\.venv\Scripts\python.exe main.py benchmark --mode both --sizes 100 1000 5000 10000 20000 --workers 1 2 4 8 --repeats 5 --seed 503 --chunksize 8 --warm-cache --warm-pipeline
 ```
 
 The benchmark runs the direct sequential loop and the parallel worker counts on the same nested subsets. It compares every parallel image digest against the sequential result and stops on a mismatch. Timed wall time includes image reading and decoding, worker startup, and result collection; it excludes writing charts and files. Raw repetitions, summary statistics, a hardware/environment JSON file, an Excel workbook, and plots are written under `results/`. Keep the complete `results/` directory from **both** machines for the paper. The repository ignores generated results and image data.
 
-The completed Stage 3 CPU A run used 100, 1,000, and 5,000 images. For the required second CPU assessment, use `--sizes 100 1000 5000` if the full command above is too slow. Run `--mode both` on that same second machine so its sequential and parallel times share one dataset, cache policy, and environment record. Do not use another person's earlier sequential timings unless the code revision and every benchmark setting match.
+The earlier Assignment 2 CPU A run used 100, 1,000, 5,000, 10,000, and 20,000 images. The Stage 3 CPU B run used 100, 1,000, and 5,000 images. Compare only the three matching sizes. Both runs used `--mode both`, `--warm-cache`, and `--warm-pipeline`, so each device has its own sequential baseline and matching settings. The recorded environment files report the same processor model and RAM size for both runs; this comparison does not measure different processor designs.
 
 For a single-image correctness check:
 
