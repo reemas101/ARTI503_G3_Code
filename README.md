@@ -35,6 +35,8 @@ For **each CPU architecture**, use the same audited dataset, pipeline settings, 
 
 The benchmark runs the direct sequential loop and the parallel worker counts on the same nested subsets. It compares every parallel image digest against the sequential result and stops on a mismatch. Timed wall time includes image reading and decoding, worker startup, and result collection; it excludes writing charts and files. Raw repetitions, summary statistics, a hardware/environment JSON file, an Excel workbook, and plots are written under `results/`. Keep the complete `results/` directory from **both** machines for the paper. The repository ignores generated results and image data.
 
+The completed Stage 3 CPU A run used 100, 1,000, and 5,000 images. For the required second CPU assessment, use `--sizes 100 1000 5000` if the full command above is too slow. Run `--mode both` on that same second machine so its sequential and parallel times share one dataset, cache policy, and environment record. Do not use another person's earlier sequential timings unless the code revision and every benchmark setting match.
+
 For a single-image correctness check:
 
 ```powershell
