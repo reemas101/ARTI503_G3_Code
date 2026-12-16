@@ -1,4 +1,3 @@
-"""Independent image tasks in Windows/Linux spawn-compatible processes."""
 
 from concurrent.futures import ProcessPoolExecutor
 from time import perf_counter
