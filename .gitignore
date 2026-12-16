@@ -1,0 +1,9 @@
+# The dataset and generated outputs are not part of the source repository.
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+data/
+results/*
+!results/team_member_results_template.csv
+.matplotlib_cache/
